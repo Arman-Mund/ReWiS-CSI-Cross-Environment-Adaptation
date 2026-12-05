@@ -119,5 +119,7 @@ Graphs and files for k = 1, saved in `results/`:
 
 - `k1_comparison.png` — zero-shot, fine-tune and scratch accuracy for A2 and A3
 - `k1_repeats.png` — accuracy of every repeat, for both methods and both rooms
-- `k1_results.txt` — the repeat-wise and mean numbers for k = 1
+- `k1_confusion_matrix_avg.png` — the main confusion graph for k = 1: one averaged confusion matrix for fine-tune and one for scratch (row percentages, averaged over the 5 repeats and both rooms)
+- `k1_confusion_matrix.png` — the detailed confusion matrices for k = 1: separate counts for A2 and A3, fine-tune and scratch, added over the 5 repeats
+- `k1_results.txt` — the repeat-wise and mean numbers for k = 1, plus both confusion matrices in numbers
 - `finetune_results.csv` — the common table where every k value will be added
