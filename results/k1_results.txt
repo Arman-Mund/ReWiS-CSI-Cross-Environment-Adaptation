@@ -1,0 +1,19 @@
+Step 2 results for k = 1 (k samples per activity from the new room)
+Each value is the mean of 5 repeats, +/- standard deviation.
+
+test_A2 (zero-shot accuracy from step 1: 0.0671)
+  repeat 1: fine-tune 0.575, scratch 0.4062
+  repeat 2: fine-tune 0.9688, scratch 0.9313
+  repeat 3: fine-tune 0.6813, scratch 0.6188
+  repeat 4: fine-tune 0.9938, scratch 0.9313
+  repeat 5: fine-tune 0.9688, scratch 0.6188
+  MEAN: fine-tune 0.8375 +/- 0.1951, scratch 0.7013 +/- 0.2272
+
+test_A3 (zero-shot accuracy from step 1: 0.1386)
+  repeat 1: fine-tune 0.6358, scratch 0.5802
+  repeat 2: fine-tune 0.8951, scratch 0.6358
+  repeat 3: fine-tune 0.8148, scratch 0.8457
+  repeat 4: fine-tune 0.9444, scratch 0.642
+  repeat 5: fine-tune 0.9691, scratch 0.9012
+  MEAN: fine-tune 0.8519 +/- 0.1344, scratch 0.721 +/- 0.1426
+
