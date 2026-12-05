@@ -40,6 +40,7 @@ download_data.py        downloads the data from Google Drive
 load_data.py            loads the .mat files and cleans them
 model.py                the CNN model
 train_baseline.py       trains the model on room A1 and tests it on A2 and A3
+finetune_experiment.py  fine-tunes the A1 model on a few samples of a new room
 data/                   the downloaded data comes here (not on GitHub, it is big)
 results/                saved model, result tables and graphs come here
 ```
@@ -56,6 +57,7 @@ Then run the files in this order:
 
 1. `python download_data.py` — downloads the 512 data files into the `data/` folder.
 2. `python train_baseline.py` — trains the CNN on room A1, saves the model, prints the accuracy on A1, A2 and A3, and saves the graphs in `results/`.
+3. `python finetune_experiment.py` — runs the fine-tuning experiment for one value of k (set by `K_VALUE` at the top of the file, right now k = 1).
 
 What each code file does:
 
@@ -63,6 +65,7 @@ What each code file does:
 - `load_data.py` — reads a `.mat` file, takes log of the values, normalises it and resizes it to 64 x 64 so the CNN can use it.
 - `model.py` — a small CNN with 3 convolution blocks and one final layer for the 4 activities.
 - `train_baseline.py` — trains the CNN on room A1 and checks how much accuracy drops on A2 and A3.
+- `finetune_experiment.py` — for one value of k, fine-tunes the A1 model on k samples per activity of the new room and compares it with a model trained from scratch on the same samples. Both are tested on the remaining samples of that room, and the whole thing is repeated 5 times with different random samples.
 
 ## Results
 
@@ -88,9 +91,33 @@ Graphs saved in `results/`:
 The epoch-wise numbers are in `results/training_log.txt` and the three main
 accuracies are in `results/baseline_results.txt`.
 
-### Step 2 — Fine-tuning (next)
+### Step 2 — Fine-tuning with a few samples of the new room
 
-In the next step the A1 model will be fine-tuned with only a few samples per
-activity (k = 1, 2, 3, 5) from the new room, and compared with a model trained
-from scratch on the same few samples. That will give the accuracy vs k graph,
-which shows how much new data a new room actually needs.
+In this step the A1 model is fine-tuned with only k samples per activity from
+the new room, and compared with a model trained from scratch on the same few
+samples. The k values are run one by one: k = 1 is done, k = 2, 3, 5 will
+follow. Together they will give the accuracy vs k graph, which shows how much
+new data a new room actually needs.
+
+**k = 1** (only 4 training samples from the new room — 1 per activity, about
+2.4% of the room's data; mean of 5 repeats, +/- standard deviation):
+
+| Room | Zero-shot (Step 1) | Fine-tune, k = 1 | From scratch, k = 1 |
+|---|---|---|---|
+| A2 | 0.067 | 0.838 +/- 0.195 | 0.701 +/- 0.227 |
+| A3 | 0.139 | 0.852 +/- 0.134 | 0.721 +/- 0.143 |
+
+In simple words: with just 1 sample per activity from the new room, accuracy
+jumps from almost zero to about 0.84-0.85 by fine-tuning, so a very small
+amount of new-room data already fixes most of the drop. Fine-tuning is also
+better than training from scratch on the same 4 samples, which shows the A1
+training was useful. But the repeats vary a lot (the standard deviation is
+large), because with only 1 sample per activity, which sample gets picked
+matters a lot — this is clear in the repeats graph.
+
+Graphs and files for k = 1, saved in `results/`:
+
+- `k1_comparison.png` — zero-shot, fine-tune and scratch accuracy for A2 and A3
+- `k1_repeats.png` — accuracy of every repeat, for both methods and both rooms
+- `k1_results.txt` — the repeat-wise and mean numbers for k = 1
+- `finetune_results.csv` — the common table where every k value will be added
