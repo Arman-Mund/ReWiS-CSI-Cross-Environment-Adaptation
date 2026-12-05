@@ -49,6 +49,9 @@ K1/
 K2/
   Codes/     finetune_experiment.py, load_data.py, model.py
   Results/   the k = 2 result files and graphs
+K3/
+  Codes/     finetune_experiment.py, load_data.py, model.py
+  Results/   the k = 3 result files and graphs
 data/        the downloaded data comes here (not on GitHub, it is big)
 ```
 
@@ -57,8 +60,8 @@ scratch files, because in every repeat both methods must use the exact
 same picked samples — that is what makes the comparison fair. Its
 `Results` folder holds the compared results of both methods together.
 
-The next values will get their own folders in the same way:
-`K3/` and `K5/`.
+The next value will get its own folder in the same way:
+`K5/`.
 
 ## How to run
 
@@ -74,6 +77,7 @@ Run the files from the main folder of the project, in this order:
 2. `python Baseline/Codes/train_baseline.py` — trains the CNN on room A1, saves the model, prints the accuracy on A1, A2 and A3, and saves the graphs in `Baseline/Results/`.
 3. `python K1/Codes/finetune_experiment.py` — runs the fine-tuning experiment for k = 1. Its results are saved in `K1/Results/`.
 4. `python K2/Codes/finetune_experiment.py` — the same experiment for k = 2, results in `K2/Results/`. (Every `finetune_experiment.py` copy has its own `K_VALUE` fixed at the top of the file.)
+5. `python K3/Codes/finetune_experiment.py` — the same experiment for k = 3, results in `K3/Results/`.
 
 What each code file does:
 
@@ -111,8 +115,8 @@ three main accuracies are in `Baseline/Results/baseline_results.txt`.
 
 In this step the A1 model is fine-tuned with only k samples per activity from
 the new room, and compared with a model trained from scratch on the same few
-samples. The k values are run one by one: k = 1 and k = 2 are done, k = 3, 5
-will follow. Together they will give the accuracy vs k graph, which shows how
+samples. The k values are run one by one: k = 1, k = 2 and k = 3 are done,
+k = 5 will follow. Together they will give the accuracy vs k graph, which shows how
 much new data a new room actually needs.
 
 **k = 1** (only 4 training samples from the new room — 1 per activity, about
@@ -166,3 +170,36 @@ Graphs and files for k = 2, saved in `K2/Results/`:
 - `k2_confusion_matrix.png` — the detailed confusion matrices for k = 2: separate counts for A2 and A3, fine-tune and scratch, added over the 5 repeats
 - `k2_results.txt` — the repeat-wise and mean numbers for k = 2, plus both confusion matrices in numbers
 - `finetune_results.csv` — the k = 2 rows of the common table
+
+**k = 3** (12 training samples from the new room — 3 per activity, about
+7.3% of the room's data; mean of 5 repeats, +/- standard deviation):
+
+| Room | Zero-shot (Step 1) | Fine-tune, k = 3 | From scratch, k = 3 |
+|---|---|---|---|
+| A2 | 0.067 | 0.670 +/- 0.026 | 0.642 +/- 0.017 |
+| A3 | 0.139 | 0.960 +/- 0.032 | 0.761 +/- 0.138 |
+
+In simple words: the two rooms behave very differently at k = 3. On A3,
+fine-tuning improves again and reaches 0.960, the best result so far, with
+very steady repeats; training from scratch on A3 also recovers to 0.761
+after its unstable k = 2 run, but stays clearly below fine-tuning. On A2,
+the fine-tune average (0.670) is lower than at k = 2 (0.730) and k = 1
+(0.838) — this is stated as it is, nothing is adjusted. This time the A2
+repeats are all very close to each other (standard deviation only 0.026),
+and the confusion matrix shows the reason: on A2 the fine-tuned model
+almost stops predicting "stand" and calls nearly all stand samples "jump"
+(over the 5 repeats, 234 of 245 stand samples were predicted as jump and
+only 7 as stand), which puts a ceiling of about 0.67 on its accuracy. The
+scratch model on A2 has the same stand problem, so this looks like a
+stand/jump confusion specific to room A2, not random variation. Fine-tuning
+is still slightly better than scratch on A2 (0.670 against 0.642) and
+clearly better on A3.
+
+Graphs and files for k = 3, saved in `K3/Results/`:
+
+- `k3_comparison.png` — zero-shot, fine-tune and scratch accuracy for A2 and A3
+- `k3_repeats.png` — accuracy of every repeat, for both methods and both rooms
+- `k3_confusion_matrix_avg.png` — the main confusion graph for k = 3: one averaged confusion matrix for fine-tune and one for scratch (row percentages, averaged over the 5 repeats and both rooms)
+- `k3_confusion_matrix.png` — the detailed confusion matrices for k = 3: separate counts for A2 and A3, fine-tune and scratch, added over the 5 repeats
+- `k3_results.txt` — the repeat-wise and mean numbers for k = 3, plus both confusion matrices in numbers
+- `finetune_results.csv` — the k = 3 rows of the common table
