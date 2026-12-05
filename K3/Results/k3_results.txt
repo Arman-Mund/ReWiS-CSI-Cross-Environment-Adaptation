@@ -1,0 +1,67 @@
+Step 2 results for k = 3 (k samples per activity from the new room)
+Each value is the mean of 5 repeats, +/- standard deviation.
+
+test_A2 (zero-shot accuracy from step 1: 0.0671)
+  repeat 1: fine-tune 0.6382, scratch 0.6513
+  repeat 2: fine-tune 0.6645, scratch 0.625
+  repeat 3: fine-tune 0.6645, scratch 0.6447
+  repeat 4: fine-tune 0.6711, scratch 0.625
+  repeat 5: fine-tune 0.7105, scratch 0.6645
+  MEAN: fine-tune 0.6697 +/- 0.0261, scratch 0.6421 +/- 0.0172
+
+test_A3 (zero-shot accuracy from step 1: 0.1386)
+  repeat 1: fine-tune 0.9805, scratch 0.7597
+  repeat 2: fine-tune 0.9351, scratch 0.6299
+  repeat 3: fine-tune 0.9805, scratch 0.6364
+  repeat 4: fine-tune 0.9156, scratch 0.8182
+  repeat 5: fine-tune 0.987, scratch 0.961
+  MEAN: fine-tune 0.9597 +/- 0.0323, scratch 0.761 +/- 0.1379
+
+Confusion matrices (counts added over the 5 repeats)
+Rows are the actual activity, columns are the predicted activity.
+
+test_A2 fine-tune:
+actual \ predicted: empty jump stand walk
+empty: 241 0 0 4
+jump: 0 40 0 0
+stand: 0 234 7 4
+walk: 0 8 1 221
+
+test_A2 from scratch:
+actual \ predicted: empty jump stand walk
+empty: 245 0 0 0
+jump: 0 11 0 29
+stand: 0 91 3 151
+walk: 0 0 1 229
+
+test_A3 fine-tune:
+actual \ predicted: empty jump stand walk
+empty: 235 0 0 0
+jump: 3 19 8 0
+stand: 0 4 251 0
+walk: 11 5 0 234
+
+test_A3 from scratch:
+actual \ predicted: empty jump stand walk
+empty: 235 0 0 0
+jump: 9 16 4 1
+stand: 1 77 177 0
+walk: 92 0 0 158
+
+Averaged confusion matrices (row %, averaged over the 5 repeats and both rooms)
+Each row adds up to 100%. Rows are the actual activity, columns are the predicted activity.
+
+fine-tune:
+actual \ predicted: empty jump stand walk
+empty: 99.2 0.0 0.0 0.8
+jump: 5.0 81.7 13.3 0.0
+stand: 0.0 48.5 50.6 0.8
+walk: 2.2 2.7 0.2 94.8
+
+from scratch:
+actual \ predicted: empty jump stand walk
+empty: 100.0 0.0 0.0 0.0
+jump: 15.0 40.4 6.7 37.9
+stand: 0.2 33.7 35.3 30.8
+walk: 18.4 0.0 0.2 81.4
+
