@@ -33,17 +33,29 @@ This project is not a re-implementation of that paper. Their method is few-shot
 learning (Prototypical Networks). My project uses a simple CNN and studies
 fine-tuning with limited data, which their paper does not do.
 
-## Folder structure
+## Repo structure
+
+The repo is organised by stage. Every stage has its own `Codes` folder
+(the code of that stage) and its own `Results` folder (the model, tables
+and graphs that stage produced), so nothing gets mixed up.
 
 ```
-download_data.py        downloads the data from Google Drive
-load_data.py            loads the .mat files and cleans them
-model.py                the CNN model
-train_baseline.py       trains the model on room A1 and tests it on A2 and A3
-finetune_experiment.py  fine-tunes the A1 model on a few samples of a new room
-data/                   the downloaded data comes here (not on GitHub, it is big)
-results/                saved model, result tables and graphs come here
+Baseline/
+  Codes/     download_data.py, load_data.py, model.py, train_baseline.py
+  Results/   the trained A1 model, its result files and graphs
+K1/
+  Codes/     finetune_experiment.py, load_data.py, model.py
+  Results/   the k = 1 result files and graphs
+data/        the downloaded data comes here (not on GitHub, it is big)
 ```
+
+The k = 1 experiment is one single script, not separate fine-tune and
+scratch files, because in every repeat both methods must use the exact
+same picked samples — that is what makes the comparison fair. Its
+`Results` folder holds the compared results of both methods together.
+
+The next values will get their own folders in the same way:
+`K2/`, `K3/` and `K5/`.
 
 ## How to run
 
@@ -53,11 +65,11 @@ First install the needed libraries:
 pip install -r requirements.txt
 ```
 
-Then run the files in this order:
+Run the files from the main folder of the project, in this order:
 
-1. `python download_data.py` — downloads the 512 data files into the `data/` folder.
-2. `python train_baseline.py` — trains the CNN on room A1, saves the model, prints the accuracy on A1, A2 and A3, and saves the graphs in `results/`.
-3. `python finetune_experiment.py` — runs the fine-tuning experiment for one value of k (set by `K_VALUE` at the top of the file, right now k = 1).
+1. `python Baseline/Codes/download_data.py` — downloads the 512 data files into the `data/` folder.
+2. `python Baseline/Codes/train_baseline.py` — trains the CNN on room A1, saves the model, prints the accuracy on A1, A2 and A3, and saves the graphs in `Baseline/Results/`.
+3. `python K1/Codes/finetune_experiment.py` — runs the fine-tuning experiment for one value of k (set by `K_VALUE` at the top of the file, right now k = 1). Its results are saved in `K1/Results/`.
 
 What each code file does:
 
@@ -82,14 +94,14 @@ its accuracy falls to almost zero. This shows the model had mostly learned
 room A1 itself, not only the activities. Fixing this drop with a small amount
 of new-room data is the next step of the project.
 
-Graphs saved in `results/`:
+Graphs saved in `Baseline/Results/`:
 
 - `training_curve.png` — train and validation accuracy for all 40 epochs
 - `room_accuracy.png` — accuracy in the three rooms, side by side
 - `confusion_matrix.png` — which activities get mixed up in each room
 
-The epoch-wise numbers are in `results/training_log.txt` and the three main
-accuracies are in `results/baseline_results.txt`.
+The epoch-wise numbers are in `Baseline/Results/training_log.txt` and the
+three main accuracies are in `Baseline/Results/baseline_results.txt`.
 
 ### Step 2 — Fine-tuning with a few samples of the new room
 
@@ -115,7 +127,7 @@ training was useful. But the repeats vary a lot (the standard deviation is
 large), because with only 1 sample per activity, which sample gets picked
 matters a lot — this is clear in the repeats graph.
 
-Graphs and files for k = 1, saved in `results/`:
+Graphs and files for k = 1, saved in `K1/Results/`:
 
 - `k1_comparison.png` — zero-shot, fine-tune and scratch accuracy for A2 and A3
 - `k1_repeats.png` — accuracy of every repeat, for both methods and both rooms
